@@ -1,69 +1,40 @@
-import Image from "next/image";
+import Link from "next/link";
+import { getData, items, imageUrl } from "../lib/api";
+import { Notice, SectionHeading, ContentCard, AgendaList } from "../components/Shared";
 
-export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.js
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const [profile, services, news, agenda] = await Promise.all([
+    getData("profil/"), getData("layanan/"), getData("berita/"), getData("agenda/?waktu=akan-datang")
+  ]);
+  const p = profile.data || {};
+  const hero = imageUrl(p.gambar_utama || p.hero);
+  const stats = Array.isArray(p.angka_penting) ? p.angka_penting.slice(0, 3) : [];
+  return <>
+    <section className="hero"><div className="shell hero-inner">
+      <div className="hero-copy"><span className="eyebrow light">Portal informasi PRM / AUM</span>
+        <h1>{p.nama || "Selamat datang di portal organisasi"}</h1>
+        <p>{p.tagline || "Informasi profil, layanan, berita, dan agenda organisasi dalam satu tempat."}</p>
+        <div className="hero-actions"><Link className="button primary" href="/profil">Kenali organisasi <span>↗</span></Link>
+        <Link className="button outline" href="/layanan">Jelajahi layanan</Link></div>
+      </div>
+      <div className="hero-visual" aria-hidden="true">{hero ? <img src={hero} alt="" /> : <div className="arch-art"><div className="arch-inner"><span>✳</span></div></div>}</div>
+    </div></section>
+    <div className="shell home-content">
+      <section className="stats" aria-label="Angka penting">
+        {[0,1,2].map(i => <div key={i}><span className="stat-value">{stats[i]?.nilai ?? "—"}</span><span>{stats[i]?.label || "Angka belum tersedia"}</span></div>)}
+      </section>
+      <section><SectionHeading label="Program organisasi" title="Layanan & program" href="/layanan" />
+        {items(services.data).length ? <div className="card-grid">{items(services.data).slice(0,3).map((x,i) => <ContentCard key={x.id || i} item={x} type="layanan" />)}</div> : <Notice error={services.error} />}
+      </section>
+      <section><SectionHeading label="Kabar terbaru" title="Berita organisasi" href="/berita" />
+        {items(news.data).length ? <div className="card-grid">{items(news.data).slice(0,3).map((x,i) => <ContentCard key={x.id || i} item={x} type="berita" />)}</div> : <Notice error={news.error} />}
+      </section>
+      <section><SectionHeading label="Kalender kegiatan" title="Agenda mendatang" href="/agenda" />
+        {items(agenda.data).length ? <AgendaList entries={items(agenda.data).slice(0,3)} /> : <Notice error={agenda.error} />}
+      </section>
     </div>
-  );
+  </>;
 }
+

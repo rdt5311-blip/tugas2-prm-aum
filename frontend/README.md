@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Frontend PRM/AUM
 
-## Getting Started
+Frontend menggunakan Next.js App Router dan React.
 
-First, run the development server:
+## Menjalankan
+
+```bash
+npm ci
+```
+
+Salin `.env.example` menjadi `.env.local`. Atur `NEXT_PUBLIC_API_URL` ke URL dasar API, termasuk `/api`. Untuk Docker, isi juga `API_INTERNAL_URL` dengan URL API di jaringan Compose.
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka http://localhost:3000. Untuk memeriksa build gunakan `npm run build`.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Halaman
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Beranda, profil dan pengurus
+- Layanan beserta detail
+- Berita beserta pencarian, halaman, dan detail
+- Agenda mendatang dan selesai
+- Kontak dan formulir pesan
 
-## Learn More
+Halaman membaca data dari endpoint Django sesuai spesifikasi tugas. Jika API belum tersedia, halaman menampilkan pemberitahuan. Nama field yang dipakai mengikuti nama pada spesifikasi, misalnya `gambar_sampul`, `angka_penting` (daftar objek dengan `label` dan `nilai`), dan `waktu_mulai`. Sesuaikan pemetaan jika serializer backend menggunakan nama lain.
 
-To learn more about Next.js, take a look at the following resources:
+Logo Muhammadiyah berasal dari [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg). Atribusi ditampilkan di footer.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Dashboard pengurus dan login belum tersedia. Backend lokal saat frontend ini dibuat masih berupa kerangka Django.
