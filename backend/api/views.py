@@ -77,6 +77,8 @@ class BeritaPublikViewSet(viewsets.ReadOnlyModelViewSet):
 class AgendaViewSet(viewsets.ReadOnlyModelViewSet):
     serializer_class = AgendaSerializer
     permission_classes = [AllowAny]
+    filter_backends = [filters.SearchFilter]
+    search_fields = ["nama_kegiatan", "tempat", "keterangan"]
 
     def get_queryset(self):
         queryset = Agenda.objects.all()
