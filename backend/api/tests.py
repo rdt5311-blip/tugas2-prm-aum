@@ -3,9 +3,9 @@ import secrets
 
 from django.contrib.auth import get_user_model
 from django.core.cache import cache
-from django.test import TestCase, override_settings
+from django.test import override_settings
 from django.utils import timezone
-from rest_framework.test import APIClient
+from rest_framework.test import APITestCase
 
 from .models import Agenda, Berita, PesanMasuk
 
@@ -20,9 +20,8 @@ from .models import Agenda, Berita, PesanMasuk
     "DEFAULT_THROTTLE_RATES": {"pesan": "5/hour"},
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 })
-class APIEndpointTests(TestCase):
+class APIEndpointTests(APITestCase):
     def setUp(self):
-        self.client = APIClient()
         cache.clear()
 
     def test_profil_returns_404_when_missing(self):
@@ -32,14 +31,28 @@ class APIEndpointTests(TestCase):
     def test_public_berita_only_contains_published_items_and_paginates_six(self):
         for index in range(7):
             Berita.objects.create(
-                judul=f"Berita {index}", ringkasan="Ringkas", isi="Isi berita",
+                judul=f"Berita {index}",
+                ringkasan="Ringkas",
+                isi="Isi berita",
                 status_terbit=Berita.StatusTerbit.TERBIT,
             )
-        Berita.objects.create(judul="Draf", ringkasan="Ringkas", isi="Isi")
+        draf = Berita.objects.create(judul="Draf", ringkasan="Ringkas", isi="Isi")
+        masa_depan = Berita.objects.create(
+            judul="Masa Depan",
+            ringkasan="Ringkas",
+            isi="Isi",
+            tanggal_terbit=timezone.localdate() + timedelta(days=3),
+            status_terbit=Berita.StatusTerbit.TERBIT,
+        )
+
         response = self.client.get("/api/berita/")
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.data["count"], 7)
         self.assertEqual(len(response.data["results"]), 6)
+
+        # Detail draf dan masa depan harus 404
+        self.assertEqual(self.client.get(f"/api/berita/{draf.slug}/").status_code, 404)
+        self.assertEqual(self.client.get(f"/api/berita/{masa_depan.slug}/").status_code, 404)
 
     def test_berita_search_matches_title(self):
         Berita.objects.create(judul="Kegiatan Bakti", ringkasan="Ringkas", isi="Isi", status_terbit="terbit")
@@ -77,10 +90,18 @@ class APIEndpointTests(TestCase):
         self.assertEqual(response.status_code, 429)
 
     def test_staff_only_manage_messages(self):
+        # Tanpa token -> 401
         response = self.client.get("/api/kelola/pesan/")
         self.assertEqual(response.status_code, 401)
-        user = get_user_model().objects.create_user(username="staff-test", password=secrets.token_urlsafe(32), is_staff=True)
-        self.client.force_authenticate(user=user)
+
+        # Non-staf -> 403
+        normal_user = get_user_model().objects.create_user(username="user-test", password=secrets.token_urlsafe(32), is_staff=False)
+        self.client.force_authenticate(user=normal_user)
+        self.assertEqual(self.client.get("/api/kelola/pesan/").status_code, 403)
+
+        # Staf -> 200
+        staff_user = get_user_model().objects.create_user(username="staff-test", password=secrets.token_urlsafe(32), is_staff=True)
+        self.client.force_authenticate(user=staff_user)
         self.assertEqual(self.client.get("/api/kelola/pesan/").status_code, 200)
 
     def test_jwt_token_endpoint_and_schema_docs(self):

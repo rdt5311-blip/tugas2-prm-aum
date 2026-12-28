@@ -22,7 +22,7 @@ class Command(BaseCommand):
                 "visi": "Mewujudkan masyarakat Islam yang sebenar-benarnya.",
                 "misi": "Menggerakkan dakwah dan pelayanan masyarakat.",
                 "alamat": "Alamat organisasi dapat dilengkapi melalui admin.",
-                "telepon": "",
+               "telepon": "Belum tersedia",
                 "email": "info@example.org",
                 "angka_1_label": "Program",
                 "angka_1_nilai": "0",
