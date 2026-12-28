@@ -22,18 +22,33 @@ export default function AdminDashboard() {
   }
   function openEditor(item = null) {
     setSection("berita"); setNotice(""); setFile("");
-    setEditor(item ? { ...item } : { id: null, judul: "", ringkasan: "", isi: "", status: "draf" });
+    setEditor(item ? { ...item } : { id: null, judul: "", ringkasan: "", isi: "", status_terbit: "draf", tanggal_terbit: new Date().toISOString().slice(0, 10) });
   }
   function save(event) {
     event.preventDefault();
-    const entry = { ...editor, id: editor.id || crypto.randomUUID(), tanggal: new Date().toLocaleDateString("id-ID") };
+    const entry = { ...editor, id: editor.id || crypto.randomUUID() };
     setNews(prev => editor.id ? prev.map(n => n.id === editor.id ? entry : n) : [entry, ...prev]);
     setEditor(null); setNotice("Berita disimpan dalam pratinjau sesi ini.");
+  }
+  function selectImage(event) {
+    const selected = event.target.files?.[0];
+    if (!selected) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      setEditor(current => current ? { ...current, gambar_sampul: reader.result } : current);
+      setFile(selected.name);
+    };
+    reader.readAsDataURL(selected);
+  }
+  function deleteNews(id) {
+    if (!window.confirm("Hapus berita dari pratinjau?")) return;
+    setNews(previous => previous.filter(item => item.id !== id));
+    setNotice("Berita dihapus dari pratinjau.");
   }
   const filtered = news.filter(n => n.judul.toLowerCase().includes(query.toLowerCase()));
   const stats = [
     ["Total berita", news.length, "▤", "Berita dalam pratinjau"],
-    ["Berita terbit", news.filter(n => n.status === "terbit").length, "✓", "Status terbit"],
+    ["Berita terbit", news.filter(n => n.status_terbit === "terbit").length, "✓", "Status terbit"],
     ["Pesan masuk", messages.length, "✉", "Pesan dari masyarakat"]
   ];
   return <div className="admin-app">
@@ -78,16 +93,18 @@ export default function AdminDashboard() {
             <div><label htmlFor="judul">Judul berita</label><input id="judul" required value={editor.judul} onChange={e => setEditor({ ...editor, judul: e.target.value })} placeholder="Masukkan judul berita" /></div>
             <div><label htmlFor="ringkasan">Ringkasan</label><textarea id="ringkasan" rows={3} value={editor.ringkasan} onChange={e => setEditor({ ...editor, ringkasan: e.target.value })} /></div>
             <div><label htmlFor="isi">Isi berita</label><textarea id="isi" rows={8} required value={editor.isi} onChange={e => setEditor({ ...editor, isi: e.target.value })} /></div>
-            <div><label htmlFor="gambar">Gambar sampul</label><input id="gambar" type="file" accept="image/*" onChange={e => setFile(e.target.files?.[0]?.name || "")} />
+            <div><label htmlFor="gambar">Gambar sampul</label><input id="gambar" type="file" accept="image/*" onChange={selectImage} />
+              {editor.gambar_sampul && <img className="admin-image-preview" src={editor.gambar_sampul} alt="Pratinjau sampul" />}
               {file && <small>{file} dipilih untuk pratinjau.</small>}</div>
-            <div><label htmlFor="status">Status</label><select id="status" value={editor.status} onChange={e => setEditor({ ...editor, status: e.target.value })}>
+            <div><label htmlFor="tanggal">Tanggal terbit</label><input id="tanggal" type="date" required value={editor.tanggal_terbit} onChange={e => setEditor({ ...editor, tanggal_terbit: e.target.value })} /></div>
+            <div><label htmlFor="status">Status</label><select id="status" value={editor.status_terbit} onChange={e => setEditor({ ...editor, status_terbit: e.target.value })}>
               <option value="draf">Draf</option><option value="terbit">Terbit</option></select></div>
             <div className="admin-form-actions"><button className="admin-action">Simpan pratinjau</button>
               <button type="button" className="admin-secondary" onClick={() => setEditor(null)}>Batal</button></div>
           </form></section> : <section className="admin-panel">
             <div className="admin-panel-head"><div><h2>Daftar berita</h2><p>Berita draf dan terbit.</p></div>
               <input className="admin-search" aria-label="Cari berita" placeholder="Cari berita…" value={query} onChange={e => setQuery(e.target.value)} /></div>
-            <NewsTable news={filtered} onEdit={openEditor} />
+            <NewsTable news={filtered} onEdit={openEditor} onDelete={deleteNews} />
           </section>)}
         {section === "pesan" && <section className="admin-panel"><div className="admin-panel-head"><div><h2>Daftar pesan</h2><p>Pesan dari formulir kontak website.</p></div></div>
           <div className="admin-empty"><span>✉</span><strong>Belum ada pesan</strong><p>Pesan akan muncul setelah API dihubungkan.</p></div></section>}
@@ -96,10 +113,11 @@ export default function AdminDashboard() {
   </div>;
 }
 
-function NewsTable({ news, onEdit }) {
+function NewsTable({ news, onEdit, onDelete }) {
   return <div className="admin-table-wrap"><table className="admin-table"><thead><tr><th>Judul berita</th><th>Status</th><th>Tanggal</th><th>Aksi</th></tr></thead>
-    <tbody>{news.length ? news.map(n => <tr key={n.id}><td>{n.judul}</td><td><span className="admin-badge">{n.status}</span></td>
-      <td>{n.tanggal}</td><td><button className="admin-link-button" onClick={() => onEdit(n)}>Ubah</button></td></tr>) :
+    <tbody>{news.length ? news.map(n => <tr key={n.id}><td>{n.judul}</td><td><span className="admin-badge">{n.status_terbit}</span></td>
+      <td>{n.tanggal_terbit}</td><td><button className="admin-link-button" onClick={() => onEdit(n)}>Ubah</button>
+        {onDelete && <button className="admin-link-button" onClick={() => onDelete(n.id)}>Hapus</button>}</td></tr>) :
       <tr><td colSpan={4}><div className="admin-empty"><span>▤</span><strong>Belum ada berita</strong><p>Tambahkan berita untuk mencoba formulir pengelolaan.</p></div></td></tr>}</tbody>
   </table></div>;
 }

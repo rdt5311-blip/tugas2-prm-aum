@@ -55,6 +55,7 @@
 .admin-empty.compact{padding:12px}
 .admin-search{max-width:210px}
 .admin-editor{max-width:820px}
+.admin-image-preview{max-height:180px;max-width:100%;border-radius:10px;margin-top:10px}
 .admin-editor select{width:100%;border:1px solid #bdccbe;border-radius:8px;padding:10px 12px;background:white;color:var(--ink);font:inherit}
 .admin-form-actions{display:flex;gap:10px;flex-wrap:wrap}
 .admin-mobile-toggle{display:none}

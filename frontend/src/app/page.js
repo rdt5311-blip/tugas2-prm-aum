@@ -9,8 +9,11 @@ export default async function Home() {
     getData("profil/"), getData("layanan/"), getData("berita/"), getData("agenda/?waktu=akan-datang")
   ]);
   const p = profile.data || {};
-  const hero = imageUrl(p.gambar_utama || p.hero);
-  const stats = Array.isArray(p.angka_penting) ? p.angka_penting.slice(0, 3) : [];
+  const hero = imageUrl(p.gambar_hero);
+  const stats = [1, 2, 3].map(n => ({
+    label: p[`angka_${n}_label`],
+    nilai: p[`angka_${n}_nilai`]
+  }));
   return <>
     <section className="hero"><div className="shell hero-inner">
       <div className="hero-copy"><span className="eyebrow light">Portal informasi PRM / AUM</span>
