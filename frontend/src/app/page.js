@@ -19,7 +19,7 @@ export default async function Home() {
     <section className="hero"><div className="shell hero-inner">
       <div className="hero-copy"><span className="eyebrow light">Portal informasi masjid</span>
         <h1>{MASJID.nama}</h1>
-        <p>{p.tagline || "Informasi profil, layanan, berita, dan agenda masjid dalam satu tempat."}</p>
+        <p>{p.tagline || "Informasi profil, layanan, berita, dan agenda Masjid Ar-Rahman dalam satu tempat."}</p>
         <p className="hero-address"><strong>Alamat</strong><br />{MASJID.alamat}</p>
         <div className="hero-actions"><Link className="button primary" href="/profil">Kenali masjid <span>↗</span></Link>
         <Link className="button outline" href="/layanan">Jelajahi layanan</Link></div>
