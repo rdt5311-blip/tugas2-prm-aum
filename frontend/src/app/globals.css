@@ -93,6 +93,16 @@ input:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:2px soli
 .footer p,.footer .eyebrow{color:#c4d4c4}
 .footer-bottom{margin-top:25px;border-top:1px solid #48695a;padding-top:15px;font-size:12px}
 .loading{padding:40px 0}
+.login-screen{min-height:65vh;display:grid;place-items:center;padding:42px 18px;background:radial-gradient(ellipse at top,#dfead9,transparent 65%)}
+.login-card{width:min(100%,440px);background:#fffef9;border:1px solid var(--line);border-radius:18px;padding:clamp(24px,4vw,38px);box-shadow:0 12px 36px #173c3212}
+.login-brand{display:flex;align-items:center;gap:10px;padding-bottom:19px;margin-bottom:21px;border-bottom:1px solid var(--line);font-weight:700}
+.login-brand img{width:39px;height:39px}
+.login-card h1{font-size:38px;margin-bottom:8px}
+.login-form{margin-top:24px}
+.admin-login-button{background:var(--green);color:white;border:0;border-radius:9px;padding:12px;font-weight:700}
+.admin-login-button:hover{background:var(--deep)}
+.login-notice{font-size:13px;color:var(--muted)}
+.login-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:22px;padding-top:16px;font-size:13px;font-weight:700;color:var(--green)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
 @media(max-width:800px){
 .shell{width:min(100% - 36px,1160px)}

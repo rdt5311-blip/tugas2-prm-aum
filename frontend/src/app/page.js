@@ -16,13 +16,13 @@ export default async function Home() {
   }));
   return <>
     <section className="hero"><div className="shell hero-inner">
-      <div className="hero-copy"><span className="eyebrow light">Portal informasi PRM / AUM</span>
-        <h1>{p.nama || "Selamat datang di portal organisasi"}</h1>
-        <p>{p.tagline || "Informasi profil, layanan, berita, dan agenda organisasi dalam satu tempat."}</p>
+      <div className="hero-copy"><span className="eyebrow light">Portal informasi masjid</span>
+        <h1>{p.nama || "Selamat datang di portal masjid"}</h1>
+        <p>{p.tagline || "Informasi profil, layanan, berita, dan agenda masjid dalam satu tempat."}</p>
         <div className="hero-actions"><Link className="button primary" href="/profil">Kenali organisasi <span>↗</span></Link>
         <Link className="button outline" href="/layanan">Jelajahi layanan</Link></div>
       </div>
-      <div className="hero-visual" aria-hidden="true">{hero ? <img src={hero} alt="" /> : <div className="arch-art"><div className="arch-inner"><span>✳</span></div></div>}</div>
+      <div className="hero-visual">{hero ? <img src={hero} alt={p.nama ? "Foto " + p.nama : "Foto utama masjid"} /> : <div className="arch-art" aria-hidden="true"><div className="arch-inner"><span>✳</span></div></div>}</div>
     </div></section>
     <div className="shell home-content">
       <section className="stats" aria-label="Angka penting">
