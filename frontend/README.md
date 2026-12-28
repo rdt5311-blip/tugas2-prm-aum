@@ -28,4 +28,4 @@ Halaman membaca data dari endpoint Django sesuai spesifikasi tugas. Jika API bel
 
 Logo Muhammadiyah berasal dari [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Muhammadiyah.svg). Atribusi ditampilkan di footer.
 
-Dashboard pengurus dan login belum tersedia. Backend lokal saat frontend ini dibuat masih berupa kerangka Django.
+Dashboard pratinjau tersedia di `/kelola`. Formulir berita menyimpan perubahan sementara di memori halaman dan akan dikosongkan ketika halaman dimuat ulang. Integrasi login dan penyimpanan ke backend belum tersedia. Backend lokal masih berupa kerangka Django.
