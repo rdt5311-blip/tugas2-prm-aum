@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { getData, items } from "../../lib/api";
 import { PageHeading, Notice, ContentCard } from "../../components/Shared";
-export const metadata = { title: "Berita", description: "Berita terbaru dan pencarian kabar organisasi." };
+export const metadata = { title: "Berita Masjid", description: "Berita terbaru dan pencarian kabar masjid." };
 export const dynamic = "force-dynamic";
 export default async function News({ searchParams }) {
   const query = await searchParams;
@@ -11,7 +11,7 @@ export default async function News({ searchParams }) {
   const result = await getData("berita/?" + params);
   const list = items(result.data);
   const href = n => "/berita?" + new URLSearchParams({ page: String(n), ...(q ? { q } : {}) });
-  return <div className="shell inner"><PageHeading eyebrow="Kabar organisasi" title="Berita" />
+  return <div className="shell inner"><PageHeading eyebrow="Kabar terbaru" title="Berita masjid" />
     <form className="search-form" action="/berita"><label className="sr-only" htmlFor="q">Cari berita</label>
       <input id="q" name="q" defaultValue={q} placeholder="Cari judul atau isi berita" /><button className="button primary">Cari</button></form>
     {list.length ? <div className="card-grid">{list.map((x,i) => <ContentCard key={x.id || i} item={x} type="berita" />)}</div> : <Notice error={result.error} />}

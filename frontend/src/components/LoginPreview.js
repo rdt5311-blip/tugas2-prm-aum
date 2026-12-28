@@ -1,12 +1,13 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { MASJID } from "../lib/masjid";
 
 export default function LoginPreview() {
   const [notice, setNotice] = useState(false);
   return <div className="login-screen">
     <div className="login-card">
-      <div className="login-brand"><img src="/muhammadiyah.svg" alt="" /><span>Portal PRM / AUM</span></div>
+      <div className="login-brand"><img src="/muhammadiyah.svg" alt="" /><span>{MASJID.nama}</span></div>
       <span className="eyebrow">Ruang pengurus</span>
       <h1>Masuk pengurus</h1>
       <p>Halaman masuk untuk pengelolaan website masjid.</p>

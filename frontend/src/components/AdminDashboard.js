@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { MASJID } from "../lib/masjid";
 
 const sections = [
   ["ringkasan", "Ringkasan", "▦"],
@@ -53,7 +54,7 @@ export default function AdminDashboard() {
   ];
   return <div className="admin-app">
     <aside className={menu ? "admin-sidebar shown" : "admin-sidebar"}>
-      <div className="admin-brand"><img src="/muhammadiyah.svg" alt="" /><div><strong>Portal PRM / AUM</strong><small>Ruang pengurus</small></div></div>
+      <div className="admin-brand"><img src="/muhammadiyah.svg" alt="" /><div><strong>{MASJID.nama}</strong><small>Ruang pengurus</small></div></div>
       <div className="admin-nav-label">Menu utama</div>
       <nav aria-label="Menu pengurus">{sections.map(([key, label, icon]) =>
         <button key={key} className={section === key ? "admin-nav-item selected" : "admin-nav-item"} onClick={() => changeSection(key)}>
@@ -71,7 +72,7 @@ export default function AdminDashboard() {
         <div className="admin-intro"><div><span className="admin-kicker">Ruang pengurus</span>
           <h1>{editor ? (editor.id ? "Ubah berita" : "Tambah berita") : sections.find(s => s[0] === section)?.[1]}</h1>
           <p>{section === "ringkasan" ? "Pantau aktivitas dan kelola konten website dari sini." :
-            section === "berita" ? "Kelola berita organisasi dan status publikasinya." : "Lihat pesan yang dikirim masyarakat."}</p></div>
+            section === "berita" ? "Kelola berita masjid dan status publikasinya." : "Lihat pesan yang dikirim masyarakat."}</p></div>
           {!editor && section !== "pesan" && <button className="admin-action" onClick={() => openEditor()}>＋ Tambah berita</button>}
         </div>
         <div className="admin-preview-note">Mode pratinjau · Perubahan tersimpan sementara di halaman ini.</div>

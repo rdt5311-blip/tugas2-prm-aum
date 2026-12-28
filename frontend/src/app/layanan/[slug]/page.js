@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const { data } = await getData("layanan/" + encodeURIComponent(slug) + "/");
-  return { title: data?.nama || "Detail layanan", description: data?.ringkasan || "Informasi layanan organisasi." };
+  return { title: data?.nama || "Detail layanan", description: data?.ringkasan || "Informasi layanan masjid." };
 }
 export default async function ServiceDetail({ params }) {
   const { slug } = await params;
