@@ -1,0 +1,442 @@
+[
+{
+  "model": "api.pengurus",
+  "pk": 1,
+  "fields": {
+    "nama": "Pimpinan Muhammadiyah Ranting Pabelan",
+    "jabatan": "Penasihat",
+    "periode": "-",
+    "foto": "",
+    "urutan": 1
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 2,
+  "fields": {
+    "nama": "Soetrisno",
+    "jabatan": "Ketua",
+    "periode": "-",
+    "foto": "",
+    "urutan": 2
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 3,
+  "fields": {
+    "nama": "Joko Purnomo",
+    "jabatan": "Pelaksana Harian",
+    "periode": "-",
+    "foto": "",
+    "urutan": 3
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 4,
+  "fields": {
+    "nama": "Rio Johan Etika",
+    "jabatan": "Sekretaris",
+    "periode": "-",
+    "foto": "",
+    "urutan": 4
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 5,
+  "fields": {
+    "nama": "Edi Warsito",
+    "jabatan": "Sekretaris",
+    "periode": "-",
+    "foto": "",
+    "urutan": 5
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 6,
+  "fields": {
+    "nama": "Sugiri",
+    "jabatan": "Bendahara",
+    "periode": "-",
+    "foto": "",
+    "urutan": 6
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 7,
+  "fields": {
+    "nama": "Soetrisno",
+    "jabatan": "Bendahara",
+    "periode": "-",
+    "foto": "",
+    "urutan": 7
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 8,
+  "fields": {
+    "nama": "Arif Rahmawan",
+    "jabatan": "Seksi Da'wah",
+    "periode": "-",
+    "foto": "",
+    "urutan": 8
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 9,
+  "fields": {
+    "nama": "Sir Muhammad R.S. Arromi",
+    "jabatan": "Seksi Da'wah",
+    "periode": "-",
+    "foto": "",
+    "urutan": 9
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 10,
+  "fields": {
+    "nama": "Taufik Nugroho",
+    "jabatan": "Seksi Da'wah",
+    "periode": "-",
+    "foto": "",
+    "urutan": 10
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 11,
+  "fields": {
+    "nama": "Taufik Nugroho",
+    "jabatan": "Seksi Perawatan dan Pembangunan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 11
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 12,
+  "fields": {
+    "nama": "Barudin",
+    "jabatan": "Seksi Perawatan dan Pembangunan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 12
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 13,
+  "fields": {
+    "nama": "Tito SB",
+    "jabatan": "Seksi Perawatan dan Pembangunan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 13
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 14,
+  "fields": {
+    "nama": "Sukarno",
+    "jabatan": "Seksi Perawatan dan Pembangunan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 14
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 15,
+  "fields": {
+    "nama": "Ngadini",
+    "jabatan": "Seksi Keamanan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 15
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 16,
+  "fields": {
+    "nama": "Sukarno",
+    "jabatan": "Seksi Keamanan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 16
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 17,
+  "fields": {
+    "nama": "Sugiri",
+    "jabatan": "Seksi Kebersihan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 17
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 18,
+  "fields": {
+    "nama": "Sarmi",
+    "jabatan": "Seksi Kebersihan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 18
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 19,
+  "fields": {
+    "nama": "Gunawan Bakdiyono",
+    "jabatan": "Koordinator Seksi Jumatan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 19
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 20,
+  "fields": {
+    "nama": "Arif Rahmawan",
+    "jabatan": "Koordinator Seksi Jumatan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 20
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 21,
+  "fields": {
+    "nama": "Joko Purnomo",
+    "jabatan": "Koordinator Seksi Jumatan",
+    "periode": "-",
+    "foto": "",
+    "urutan": 21
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 22,
+  "fields": {
+    "nama": "Barudin",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 22
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 23,
+  "fields": {
+    "nama": "Tito SB",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 23
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 24,
+  "fields": {
+    "nama": "Ngadini",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 24
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 25,
+  "fields": {
+    "nama": "Sukarno",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 25
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 26,
+  "fields": {
+    "nama": "Puguh B. Yulianto",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 26
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 27,
+  "fields": {
+    "nama": "Sarmi",
+    "jabatan": "Prasarana",
+    "periode": "-",
+    "foto": "",
+    "urutan": 27
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 28,
+  "fields": {
+    "nama": "Gunawan Bakdiyono",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 28
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 29,
+  "fields": {
+    "nama": "Joko Purnomo",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 29
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 30,
+  "fields": {
+    "nama": "Arif Rahmawan",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 30
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 31,
+  "fields": {
+    "nama": "Sir Muhammad R.S. Arromi",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 31
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 32,
+  "fields": {
+    "nama": "Taufik Nugroho",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 32
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 33,
+  "fields": {
+    "nama": "Wawan",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 33
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 34,
+  "fields": {
+    "nama": "Plitutur",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 34
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 35,
+  "fields": {
+    "nama": "Rio Johan Etika",
+    "jabatan": "Imam Masjid",
+    "periode": "-",
+    "foto": "",
+    "urutan": 35
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 36,
+  "fields": {
+    "nama": "Sugiri",
+    "jabatan": "Muazin",
+    "periode": "-",
+    "foto": "",
+    "urutan": 36
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 37,
+  "fields": {
+    "nama": "Sukarno",
+    "jabatan": "Muazin",
+    "periode": "-",
+    "foto": "",
+    "urutan": 37
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 38,
+  "fields": {
+    "nama": "Abdul",
+    "jabatan": "Muazin",
+    "periode": "-",
+    "foto": "",
+    "urutan": 38
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 39,
+  "fields": {
+    "nama": "Ihwan Junaedi",
+    "jabatan": "Muazin",
+    "periode": "-",
+    "foto": "",
+    "urutan": 39
+  }
+},
+{
+  "model": "api.pengurus",
+  "pk": 40,
+  "fields": {
+    "nama": "Puguh B. Yulianto",
+    "jabatan": "Muazin",
+    "periode": "-",
+    "foto": "",
+    "urutan": 40
+  }
+}
+]
